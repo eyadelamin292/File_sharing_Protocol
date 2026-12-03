@@ -71,7 +71,10 @@ def download_op(client_socket, message, parts):
         
     filename = parts[1]
     file_path = os.path.join(CLIENT_FOLDER, filename)
-    
+
+    if os.path.exists(file_path):
+        print(f"ERROR: The file '{filename}' already exists in ClientFiles. Download rejected.")
+        return
     # Send the download request to the server
     client_socket.send(message.encode())
     
@@ -108,7 +111,7 @@ def download_op(client_socket, message, parts):
             
     end_time = time.time() # End timer
     
-    print(f"SUCCESS: File downloaded and saved to {CLIENT_FOLDER}.")
+    print(f"SUCCESS: The file '{filename}' was downloaded and saved to {CLIENT_FOLDER}.")
     print(f"Download time: {end_time - start_time:.4f} seconds")
 
 def delete_op(client_socket, message, parts):

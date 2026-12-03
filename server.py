@@ -64,8 +64,11 @@ def upload_op(client_socket, parts):
         return
         
     filename = parts[1]
-    target_path = os.path.join("ServerFiles", filename)
-    
+    target_path = os.path.join(SERVER_FOLDER, filename)
+
+    if os.path.exists(target_path):
+        client_socket.send("ERROR: File already exists on the server. Upload rejected.".encode())
+        return
     # Send signal to client
     client_socket.send("READY".encode())
     
